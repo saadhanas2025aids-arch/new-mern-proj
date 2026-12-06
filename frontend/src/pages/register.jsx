@@ -12,17 +12,19 @@ function Register(){
         resolver: zodResolver(registerschema)
     })
 
-const onSubmit1 = async (data) => {
+const onSubmit2 = async (data) => {
     console.log(data);
     alert("Registered Successfully");
-    navigate("/login");
+    navigate("/login",{
+      state: data
+    });
 };
 
 
 
   return (
     <div>
-<form onSubmit={handleSubmit(onSubmit1)} className="w-96 bg-white p-8 rounded-xl shadow-lg flex flex-col gap-5">        <h1 className="text-2xl font-bold text-center text-blue-600">Registration Form</h1>
+<form onSubmit={handleSubmit(onSubmit2)} className="w-96 bg-white p-8 rounded-xl shadow-lg flex flex-col gap-5">        <h1 className="text-2xl font-bold text-center text-blue-600">Registration Form</h1>
         <input type="text" required placeholder="Enter your name: " {...register("name")}className="border border-blue-300 p-2 rounded text-gray-800"/><br></br>
         {errors.name && <p className="text-red-500 text- sm">{errors.name.message}</p>}
         <input type="email" required placeholder="Enter your email: "{...register("email")} className="border border-blue-300 p-2 rounded text-gray-800"/><br></br>

@@ -1,20 +1,40 @@
 
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 function Login() {
   const navigate = useNavigate();
+  const location=useLocation();
 
   const [logindata, setlogindata] = useState({
     email: "",
     password: ""
   });
 
- function handlesubmit(e) {
+function handlesubmit(e) {
     e.preventDefault();
-    console.log(logindata)
-  }
 
+    const registerdata = location.state;
+
+    console.log("Login Data", logindata);
+    console.log("Registered data:", registerdata);
+
+    if (!registerdata) {
+        alert("Please register first!");
+        navigate("/register");
+        return;
+    }
+
+    if (
+        logindata.email === registerdata.email &&
+        logindata.password === registerdata.password
+    ) {
+        alert("Successful Login");
+        navigate("/dashboard");
+    } else {
+        alert("Invalid Credentials");
+    }
+}
   function handlechange(e) {
     setlogindata({
       ...logindata,
