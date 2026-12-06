@@ -23,15 +23,15 @@ function Login() {
   }
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-blue-300 p-3">
-      <form onSubmit={handlesubmit} className="w-full max-w-md border border-blue-700 bg-white p-4 rounded-xl shadow-md space-y-3">
-        <h2 className="text-xl font-bold text-center text-purple-600">LOGIN PAGE</h2>
+    <div className="min-h-screen w-full flex items-center justify-center bg-green-300 p-3">
+      <form onSubmit={handlesubmit} className="w-full max-w-md border border-red-700 bg-white p-4 rounded-xl shadow-md space-y-3">
+        <h2 className="text-xl font-bold text-center text-green-600">LOGIN PAGE</h2>
 
-        <input type="email" required placeholder="Enter your email" name="email" onChange={handlechange} className="w-full border border-blue-700 rounded-md px-3 py-2" />
+        <input type="email" required placeholder="Enter your email" name="email" onChange={handlechange} className="w-full border border-red-700 rounded-md px-3 py-2" />
 
-        <input type="password" required placeholder="Enter your password" name="password" onChange={handlechange} className="w-full border border-blue-700 rounded-md px-3 py-2" />
+        <input type="password" required placeholder="Enter your password" name="password" onChange={handlechange} className="w-full border border-red-700 rounded-md px-3 py-2" />
 
-        <button type="submit" className="w-full bg-purple-600 text-white py-2 rounded-md">Submit</button>
+        <button type="submit" className="w-full bg-green-600 text-white py-2 rounded-md">Submit</button>
       </form>
     </div>
   );
